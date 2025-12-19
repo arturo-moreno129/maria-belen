@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Navidad 🎄</title>
+
+<style>
+:root{
+    --red:#c1121f;
+    --gold:#ffd166;
+    --bg1:#0b1d13;
+    --bg2:#163c2a;
+}
+
+html,body{
+    margin:0;
+    height:100%;
+    font-family:"Segoe UI",Arial;
+}
+
+body{
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,215,0,.15), transparent 20%),
+      linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#fff;
+    overflow:hidden;
+}
+
+/* ❄️ NIEVE */
+.snow-bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:4;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+      radial-gradient(2px 2px at 80px 90px,#fff,transparent),
+      radial-gradient(3px 3px at 140px 60px,#fff,transparent);
+    background-size:220px 220px;
+    animation:nieveBg 8s linear infinite;
+}
+@keyframes nieveBg{
+    from{background-position:0 -300px;}
+    to{background-position:0 700px;}
+}
+
+/* ❄️ COPOS */
+.flakes{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:7;
+}
+.flake{
+    position:absolute;
+    top:-10px;
+    animation:caer linear infinite;
+}
+@keyframes caer{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* 🎄 Decoración */
+.arbol{position:fixed;left:20px;bottom:20px;font-size:110px;}
+.munieco{position:fixed;right:20px;bottom:20px;font-size:110px;}
+
+/* 📸 COLLAGE (PC) */
+.collage{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+}
+.collage img{
+    position:absolute;
+    max-width:120px;
+    border-radius:14px;
+    opacity:0;
+    transform:scale(.7) rotate(-5deg);
+    transition:1s;
+}
+.collage img.show{
+    opacity:1;
+    transform:scale(1) rotate(0);
+}
+
+/* 🎁 Carta */
+.scene{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+    position:relative;
+}
+
+.card{
+    width:min(900px,95%);
+    background:rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(10px);
+}
+
+.envelope{
+    position:relative;
+    height:220px;
+}
+
+.flap{
+    width:90%;
+    height:120px;
+    background:linear-gradient(135deg,var(--red),var(--gold));
+    margin:auto;
+    border-radius:12px 12px 60px 60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+    transition:.7s;
+}
+
+.envelope.closed .flap{
+    transform:translateY(-90%);
+}
+
+.letter{
+    position:absolute;
+    left:50%;
+    top:40px;
+    transform:translateX(-50%);
+    width:88%;
+    background:#fff;
+    color:#222;
+    padding:20px;
+    border-radius:12px;
+    opacity:0;
+    transition:.6s;
+}
+
+.envelope.open .letter{
+    opacity:1;
+    transform:translateX(-50%) translateY(10px);
+}
+
+/* 📱 Carrusel móvil */
+.mobile-carousel{
+    display:none;
+    margin-top:25px;
+    gap:14px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+}
+.mobile-carousel img{
+    min-width:240px;
+    height:160px;
+    object-fit:cover;
+    border-radius:14px;
+    scroll-snap-align:center;
+}
+
+/* 🎛 Botones */
+.controls{
+    margin-top:20px;
+    display:flex;
+    justify-content:flex-end;
+}
+.btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    background:var(--red);
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* 🎵 Música */
+#music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:var(--red);
+    color:#fff;
+    font-size:24px;
+    z-index:10;
+}
+
+/* 📱 MEJORAS DEFINITIVAS MÓVIL */
+@media(max-width:768px){
+
+    body{overflow:auto;}
+
+    .arbol,.munieco{display:none;}
+
+    .scene{
+        align-items:flex-start;
+        padding-top:20px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .envelope{
+        height:auto;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    /* 🔑 CARTA PERFECTA */
+    .letter{
+        position:relative;
+        width:100%;
+        max-width:100%;
+        margin:15px auto 0;
+        left:0;
+        top:0;
+        transform:none;
+        box-sizing:border-box;
+        opacity:0;
+    }
+
+    .envelope.open .letter{
+        opacity:1;
+    }
+
+    .flap{
+        width:100%;
+    }
+
+    .mobile-carousel{
+        display:flex;
+        margin-top:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="audios/navidad.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-btn">🎵</button>
+
+<div class="snow-bg"></div>
+<div class="flakes" id="flakes"></div>
+
+<div class="arbol">🎄</div>
+<div class="munieco">☃️</div>
+<div class="collage" id="collage"></div>
+
+<div class="scene">
+<div class="card">
+
+    <div class="envelope closed" id="env">
+        <div class="flap">🎄 Para ti</div>
+        <div class="letter">
+            <h2>Querida amiga,</h2>
+            <p id="textoCarta"></p>
+        </div>
+    </div>
+
+    <div class="mobile-carousel">
+        <img src="img/foto1.jpeg">
+        <img src="img/foto2.jpeg">
+        <img src="img/foto3.jpeg">
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="open">Abrir carta ✨</button>
+    </div>
+
+</div>
+</div>
+
+<script>
+/* ✍️ Texto */
+const mensaje=`Querida amiga,
+que esta Navidad llegue a tu vida llena de paz, amor y momentos que te hagan sonreír.
+Gracias por tu amistad sincera y por estar siempre.
+
+Que la magia de la Navidad ilumine tu corazón hoy y siempre.
+Con cariño 💖`;
+
+const texto=document.getElementById("textoCarta");
+let i=0;
+function escribir(){
+    if(i<=mensaje.length){
+        texto.textContent=mensaje.slice(0,i++);
+        setTimeout(escribir,30);
+    }
+}
+
+/* 🎶 Música */
+const music=document.getElementById("music");
+const btnMusic=document.getElementById("music-btn");
+let playing=false;
+
+document.getElementById("open").onclick=()=>{
+    env.classList.add("open");
+    escribir();
+    if(!playing){
+        music.play();
+        btnMusic.textContent="⏸️";
+        playing=true;
+    }
+};
+
+btnMusic.onclick=()=>{
+    playing?music.pause():music.play();
+    btnMusic.textContent=playing?"▶️":"⏸️";
+    playing=!playing;
+};
+
+/* 📸 COLLAGE SOLO PC */
+const fotos=["img/foto1.jpeg","img/foto2.jpeg","img/foto3.jpeg"];
+const posiciones=[
+ {top:"10%",left:"10%"},
+ {top:"20%",right:"12%"},
+ {bottom:"15%",left:"15%"},
+ {bottom:"20%",right:"10%"}
+];
+const collage=document.getElementById("collage");
+let idx=0;
+
+setInterval(()=>{
+    if(window.matchMedia("(max-width:768px)").matches) return;
+
+    const img=document.createElement("img");
+    img.src=fotos[idx%fotos.length];
+    Object.assign(img.style,posiciones[Math.floor(Math.random()*posiciones.length)]);
+    collage.appendChild(img);
+    setTimeout(()=>img.classList.add("show"),100);
+    setTimeout(()=>img.remove(),8000);
+    idx++;
+},3000);
+
+/* ❄️ Copos */
+const flakes=document.getElementById("flakes");
+setInterval(()=>{
+    const f=document.createElement("div");
+    f.className="flake";
+    f.textContent="❄";
+    f.style.left=Math.random()*100+"%";
+    f.style.fontSize=12+Math.random()*18+"px";
+    const d=5+Math.random()*5;
+    f.style.animationDuration=d+"s";
+    flakes.appendChild(f);
+    setTimeout(()=>f.remove(),d*1000);
+},200);
+</script>
+
+</body>
+</html>
