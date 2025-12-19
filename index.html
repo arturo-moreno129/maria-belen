@@ -32,7 +32,7 @@ body{
     position:fixed;
     inset:0;
     pointer-events:none;
-    z-index:4;
+    z-index:5;
     background-image:
       radial-gradient(2px 2px at 20px 30px,#fff,transparent),
       radial-gradient(2px 2px at 80px 90px,#fff,transparent),
@@ -50,7 +50,7 @@ body{
     position:fixed;
     inset:0;
     pointer-events:none;
-    z-index:7;
+    z-index:6;
 }
 .flake{
     position:absolute;
@@ -62,15 +62,15 @@ body{
 }
 
 /* 🎄 Decoración */
-.arbol{position:fixed;left:20px;bottom:20px;font-size:110px;}
-.munieco{position:fixed;right:20px;bottom:20px;font-size:110px;}
+.arbol{position:fixed;left:20px;bottom:20px;font-size:110px;z-index:3;}
+.munieco{position:fixed;right:20px;bottom:20px;font-size:110px;z-index:3;}
 
-/* 📸 COLLAGE (PC) */
+/* 📸 COLLAGE (SOLO ESCRITORIO) */
 .collage{
     position:fixed;
     inset:0;
     pointer-events:none;
-    z-index:2;
+    z-index:4; /* 👈 visible detrás de la carta */
 }
 .collage img{
     position:absolute;
@@ -85,13 +85,13 @@ body{
     transform:scale(1) rotate(0);
 }
 
-/* 🎁 Carta */
+/* 🎁 CARTA */
 .scene{
     min-height:100vh;
     display:flex;
     align-items:center;
     justify-content:center;
-    z-index:5;
+    z-index:7;
     position:relative;
 }
 
@@ -126,6 +126,7 @@ body{
     transform:translateY(-90%);
 }
 
+/* Escritorio */
 .letter{
     position:absolute;
     left:50%;
@@ -192,11 +193,10 @@ body{
     z-index:10;
 }
 
-/* 📱 MEJORAS DEFINITIVAS MÓVIL */
+/* 📱 FIX DEFINITIVO MÓVIL */
 @media(max-width:768px){
 
     body{overflow:auto;}
-
     .arbol,.munieco{display:none;}
 
     .scene{
@@ -204,9 +204,7 @@ body{
         padding-top:20px;
     }
 
-    .card{
-        padding:20px;
-    }
+    .card{padding:20px;}
 
     .envelope{
         height:auto;
@@ -215,26 +213,20 @@ body{
         align-items:center;
     }
 
-    /* 🔑 CARTA PERFECTA */
-    .letter{
-        position:relative;
-        width:100%;
-        max-width:100%;
-        margin:15px auto 0;
-        left:0;
-        top:0;
-        transform:none;
-        box-sizing:border-box;
-        opacity:0;
-    }
-
+    /* 🔥 CLAVE: eliminar transform heredado */
+    .letter,
     .envelope.open .letter{
+        position:relative;
+        left:auto;
+        top:auto;
+        width:100%;
+        margin-top:15px;
+        transform:none !important;
         opacity:1;
+        box-sizing:border-box;
     }
 
-    .flap{
-        width:100%;
-    }
+    .flap{width:100%;}
 
     .mobile-carousel{
         display:flex;
@@ -284,12 +276,11 @@ body{
 </div>
 
 <script>
-/* ✍️ Texto */
+/* ✍️ TEXTO */
 const mensaje=`Querida amiga,
 que esta Navidad llegue a tu vida llena de paz, amor y momentos que te hagan sonreír.
-Gracias por tu amistad sincera y por estar siempre.
+Gracias por tu amistad sincera.
 
-Que la magia de la Navidad ilumine tu corazón hoy y siempre.
 Con cariño 💖`;
 
 const texto=document.getElementById("textoCarta");
@@ -301,28 +292,34 @@ function escribir(){
     }
 }
 
-/* 🎶 Música */
+/* 🎶 MÚSICA (controlada por interacción) */
 const music=document.getElementById("music");
-const btnMusic=document.getElementById("music-btn");
+const musicBtn=document.getElementById("music-btn");
 let playing=false;
 
+musicBtn.onclick=()=>{
+    if(!playing){
+        music.play();
+        musicBtn.textContent="⏸️";
+    }else{
+        music.pause();
+        musicBtn.textContent="🎵";
+    }
+    playing=!playing;
+};
+
+const env=document.getElementById("env");
 document.getElementById("open").onclick=()=>{
     env.classList.add("open");
     escribir();
     if(!playing){
         music.play();
-        btnMusic.textContent="⏸️";
+        musicBtn.textContent="⏸️";
         playing=true;
     }
 };
 
-btnMusic.onclick=()=>{
-    playing?music.pause():music.play();
-    btnMusic.textContent=playing?"▶️":"⏸️";
-    playing=!playing;
-};
-
-/* 📸 COLLAGE SOLO PC */
+/* 📸 COLLAGE SOLO ESCRITORIO */
 const fotos=["img/foto1.jpeg","img/foto2.jpeg","img/foto3.jpeg"];
 const posiciones=[
  {top:"10%",left:"10%"},
@@ -340,12 +337,13 @@ setInterval(()=>{
     img.src=fotos[idx%fotos.length];
     Object.assign(img.style,posiciones[Math.floor(Math.random()*posiciones.length)]);
     collage.appendChild(img);
+
     setTimeout(()=>img.classList.add("show"),100);
     setTimeout(()=>img.remove(),8000);
     idx++;
 },3000);
 
-/* ❄️ Copos */
+/* ❄️ COPOS */
 const flakes=document.getElementById("flakes");
 setInterval(()=>{
     const f=document.createElement("div");
